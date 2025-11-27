@@ -1,0 +1,585 @@
+{
+  "id": 247,
+  "type": "canvas",
+  "title": "Battery Charge - Pixel 3a",
+  "description": "",
+  "gridPos": {
+    "x": 0,
+    "y": 24,
+    "h": 13,
+    "w": 13
+  },
+  "fieldConfig": {
+    "defaults": {
+      "mappings": [
+        {
+          "options": {
+            "0": {
+              "color": "dark-red",
+              "index": 1,
+              "text": "Not Charging"
+            },
+            "1": {
+              "color": "dark-green",
+              "index": 0,
+              "text": "Charging"
+            }
+          },
+          "type": "value"
+        }
+      ],
+      "thresholds": {
+        "mode": "percentage",
+        "steps": [
+          {
+            "color": "red",
+            "value": null
+          },
+          {
+            "color": "semi-dark-yellow",
+            "value": 20
+          },
+          {
+            "color": "dark-yellow",
+            "value": 50
+          },
+          {
+            "color": "semi-dark-green",
+            "value": 80
+          }
+        ]
+      },
+      "color": {
+        "mode": "thresholds"
+      },
+      "decimals": 1,
+      "max": 100,
+      "min": 0
+    },
+    "overrides": []
+  },
+  "transformations": [
+    {
+      "filter": {
+        "id": "byRefId",
+        "options": "/^(?:A|F|D)$/"
+      },
+      "id": "convertFieldType",
+      "options": {
+        "conversions": [
+          {
+            "destinationType": "number",
+            "targetField": "pixel3a_android_battery_level_percent{instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}"
+          },
+          {
+            "destinationType": "string",
+            "targetField": "{__name__=\"pixel3a_android_storage_total_bytes\", instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}"
+          },
+          {
+            "destinationType": "string",
+            "targetField": "{__name__=\"pixel3a_android_storage_available_bytes\", instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}"
+          }
+        ],
+        "fields": {}
+      },
+      "topic": "series"
+    },
+    {
+      "filter": {
+        "id": "byRefId",
+        "options": "/^(?:D)$/"
+      },
+      "id": "formatString",
+      "options": {
+        "outputFormat": "Substring",
+        "stringField": "{__name__=\"pixel3a_android_storage_total_bytes\", instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+        "substringEnd": 2
+      },
+      "topic": "series"
+    },
+    {
+      "filter": {
+        "id": "byRefId",
+        "options": "/^(?:F)$/"
+      },
+      "id": "formatString",
+      "options": {
+        "outputFormat": "Substring",
+        "stringField": "pixel3a_android_storage_available_bytes",
+        "substringEnd": 2
+      },
+      "topic": "series"
+    }
+  ],
+  "transparent": true,
+  "pluginVersion": "11.6.0",
+  "targets": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dehfy771jtq0we"
+      },
+      "editorMode": "code",
+      "expr": "pixel3a_android_battery_level_percent{instance=\"192.168.1.133:9106\"}",
+      "format": "time_series",
+      "range": true,
+      "refId": "A"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dehfy771jtq0we"
+      },
+      "editorMode": "code",
+      "expr": "pixel3a_android_battery_temperature_decicelsius{instance=\"192.168.1.133:9106\"} / 10",
+      "hide": false,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "C"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dehfy771jtq0we"
+      },
+      "editorMode": "code",
+      "expr": "pixel3a_android_battery_ac_powered{instance=\"192.168.1.133:9106\"}",
+      "hide": false,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "E"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dehfy771jtq0we"
+      },
+      "disableTextWrap": false,
+      "editorMode": "code",
+      "expr": "pixel3a_android_storage_total_bytes{instance=\"192.168.1.133:9106\"}",
+      "fullMetaSearch": false,
+      "hide": false,
+      "includeNullMetadata": true,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "D",
+      "useBackend": false
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dehfy771jtq0we"
+      },
+      "editorMode": "code",
+      "expr": "pixel3a_android_storage_available_bytes{instance=\"192.168.1.133:9106\"}",
+      "hide": false,
+      "instant": false,
+      "legendFormat": "__auto",
+      "range": true,
+      "refId": "F"
+    }
+  ],
+  "datasource": {
+    "type": "prometheus",
+    "uid": "dehfy771jtq0we"
+  },
+  "options": {
+    "inlineEditing": true,
+    "showAdvancedTypes": true,
+    "panZoom": false,
+    "infinitePan": false,
+    "root": {
+      "background": {
+        "color": {
+          "fixed": "transparent"
+        },
+        "image": {
+          "fixed": "http://192.168.1.133:9810/bgs/Ku9gLCO.png"
+        },
+        "size": "cover"
+      },
+      "border": {
+        "color": {
+          "fixed": "dark-green"
+        },
+        "width": 0
+      },
+      "constraint": {
+        "horizontal": "left",
+        "vertical": "top"
+      },
+      "elements": [
+        {
+          "background": {
+            "color": {
+              "field": "pixel3a_android_battery_level_percent{instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 10,
+            "width": 6
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "#000000"
+            },
+            "size": 60,
+            "text": {
+              "field": "pixel3a_android_battery_level_percent{instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "",
+              "mode": "field"
+            },
+            "valign": "middle"
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 1",
+          "placement": {
+            "height": 110,
+            "left": 991,
+            "top": 96,
+            "width": 132
+          },
+          "type": "metric-value"
+        },
+        {
+          "background": {
+            "color": {
+              "field": "{instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 31,
+            "width": 2
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "#000000"
+            },
+            "size": 20,
+            "text": {
+              "field": "{instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "",
+              "mode": "field"
+            },
+            "valign": "middle"
+          },
+          "connections": [],
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 7",
+          "placement": {
+            "height": 50,
+            "left": 1014,
+            "top": 232,
+            "width": 87
+          },
+          "type": "metric-value"
+        },
+        {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 31,
+            "width": 2
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "#000000"
+            },
+            "size": 20,
+            "text": {
+              "field": "{__name__=\"pixel3a_android_storage_available_bytes\", instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "",
+              "mode": "field"
+            },
+            "valign": "middle"
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 8",
+          "placement": {
+            "height": 50,
+            "left": 1014,
+            "top": 306,
+            "width": 87
+          },
+          "type": "metric-value"
+        },
+        {
+          "background": {
+            "color": {
+              "field": "{__name__=\"pixel3a_android_battery_ac_powered\", instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 10,
+            "width": 6
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "#000000"
+            },
+            "size": 20,
+            "text": {
+              "field": "{__name__=\"pixel3a_android_battery_ac_powered\", instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "",
+              "mode": "field"
+            },
+            "valign": "middle"
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 9",
+          "placement": {
+            "height": 50,
+            "left": 1149,
+            "top": 96,
+            "width": 190
+          },
+          "type": "metric-value"
+        },
+        {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 31,
+            "width": 2
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "#000000"
+            },
+            "size": 20,
+            "text": {
+              "field": "{__name__=\"pixel3a_android_storage_total_bytes\", instance=\"192.168.1.133:9106\", job=\"pixel3a_battery_gatherer\"}",
+              "fixed": "",
+              "mode": "field"
+            },
+            "valign": "middle"
+          },
+          "connections": [],
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 10",
+          "placement": {
+            "height": 50,
+            "left": 1014,
+            "top": 380,
+            "width": 87
+          },
+          "type": "metric-value"
+        },
+        {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 0,
+            "width": 4
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "rgb(204, 204, 220)"
+            },
+            "size": 16,
+            "text": {
+              "fixed": "Battery Percent"
+            },
+            "valign": "middle"
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 13",
+          "placement": {
+            "height": 60,
+            "left": 1021,
+            "top": 19,
+            "width": 72
+          },
+          "type": "text"
+        },
+        {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 0,
+            "width": 1
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "rgb(204, 204, 220)"
+            },
+            "size": 16,
+            "text": {
+              "fixed": "Temp. C"
+            },
+            "valign": "middle"
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 14",
+          "placement": {
+            "height": 30,
+            "left": 1113,
+            "top": 242,
+            "width": 72
+          },
+          "type": "text"
+        },
+        {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 0,
+            "width": 1
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "rgb(204, 204, 220)"
+            },
+            "size": 16,
+            "text": {
+              "fixed": "Free GB"
+            },
+            "valign": "middle"
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 17",
+          "placement": {
+            "height": 30,
+            "left": 1113,
+            "top": 316,
+            "width": 72
+          },
+          "type": "text"
+        },
+        {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "text"
+            },
+            "radius": 0,
+            "width": 1
+          },
+          "config": {
+            "align": "center",
+            "color": {
+              "fixed": "rgb(204, 204, 220)"
+            },
+            "size": 16,
+            "text": {
+              "fixed": "Total GB"
+            },
+            "valign": "middle"
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "links": [],
+          "name": "Element 11",
+          "placement": {
+            "height": 30,
+            "left": 1113,
+            "top": 390,
+            "width": 72
+          },
+          "type": "text"
+        }
+      ],
+      "name": "Element 1747697667893",
+      "placement": {
+        "height": 100,
+        "left": 0,
+        "rotation": 0,
+        "top": 0,
+        "width": 100
+      },
+      "type": "frame"
+    }
+  },
+  "timeFrom": "5m"
+}
